@@ -1,0 +1,18 @@
+#!/bin/sh
+cd "${0%/*}" || exit
+. "${WM_PROJECT_DIR:?}/bin/tools/RunFunctions"
+
+# The library must be built first:
+#   cd openfoam/src/confinementRSM && wmake libso
+if [ ! -f "$FOAM_USER_LIBBIN/libconfinementRSM.so" ]; then
+    echo "libconfinementRSM.so not found in $FOAM_USER_LIBBIN" 1>&2
+    echo "Build it with:  cd ../../src/confinementRSM && wmake libso" 1>&2
+    exit 1
+fi
+
+runApplication blockMesh
+runApplication checkMesh -constant
+
+runApplication $(getApplication)
+
+#------------------------------------------------------------------------------

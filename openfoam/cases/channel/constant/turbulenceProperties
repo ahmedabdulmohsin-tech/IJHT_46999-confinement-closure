@@ -1,0 +1,21 @@
+FoamFile { version 2.0; format ascii; class dictionary; object turbulenceProperties; }
+
+simulationType RAS;
+
+RAS
+{
+    RASModel        confinementRSM;
+    turbulence      on;
+    printCoeffs     on;
+
+    confinementRSMCoeffs
+    {
+        baseModel   SSG;        // or LRR
+
+        // ---- the new parameters -------------------------------------
+        // MUST match matlab/+model/constants.m. See CLAUDE.md Rule 4.
+        CB          @CB@;
+        pComp       @PCOMP@;
+        nExp        @NEXP@;
+    }
+}

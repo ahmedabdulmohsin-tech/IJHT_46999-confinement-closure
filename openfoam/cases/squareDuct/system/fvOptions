@@ -1,0 +1,31 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvOptions; }
+
+// The duct is streamwise periodic, so the flow has to be driven.
+//
+// A FIXED PRESSURE GRADIENT, NOT meanVelocityForce. The streamwise force
+// balance on a duct of half-width h is
+//     -dp/dx * (2h)^2 = tau_w,avg * 8h    =>   -dp/dx = 2 u_tau^2 / h,
+// which is 2.0 for u_tau = 1, h = 1. Driving with this fixes Re_tau at exactly
+// the 1000 of the reference DNS, so wall-unit profiles compare directly and
+// the bulk velocity becomes the model's prediction.
+//
+// meanVelocityForce was tried first, matching the OpenFOAM planeChannel EBRSM
+// verification case. It diverged: the gradient it computes each outer
+// iteration fought the SIMPLEC pressure correction and oscillated with growing
+// amplitude (14.1 -> 22.8 -> -16.2 -> 19.3 -> ... over four iterations) until
+// Ubar overflowed. A fixed gradient has no such feedback loop. Its corrected
+// values were bracketing 2.0, which is the independent check that the force
+// balance above is the right number.
+momentumSource
+{
+    type            vectorSemiImplicitSource;
+    selectionMode   all;
+    volumeMode      specific;
+
+    sources
+    {
+        U           ((2.0 0 0) 0);   // (explicit implicit), m/s^2
+    }
+}
+
+// ************************************************************************* //

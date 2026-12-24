@@ -1,0 +1,25 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object omega; }
+
+dimensions      [0 0 -1 0 0 0 0];
+
+// omega = epsilon / (Cmu k) with the same initial state the other cases use,
+// epsilon = 10 and k = 2.6, Cmu = 0.09  ->  42.7.
+internalField   uniform 42.7;
+
+boundaryField
+{
+    // omegaWallFunction blends the viscous and log-layer forms, so it is valid
+    // on this wall-resolved mesh (first cell centre at y+ = 0.57) as well as on
+    // a coarse one.
+    "(bottomWall|topWall|leftWall|rightWall)"
+    {
+        type            omegaWallFunction;
+        value           $internalField;
+    }
+    "(inlet|outlet)"
+    {
+        type            cyclic;
+    }
+}
+
+// ************************************************************************* //

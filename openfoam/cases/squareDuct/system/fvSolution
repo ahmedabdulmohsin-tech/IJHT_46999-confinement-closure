@@ -1,0 +1,81 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvSolution; }
+
+// relTol is 0.01 rather than 0 on the inner solves. Driving every inner solve
+// to 1e-12 in a steady SIMPLE loop is wasted work - the outer iteration is
+// what converges the coupled problem, and residualControl below is what
+// decides when the answer is converged. With relTol 0 the momentum solve was
+// spending ~180 linear iterations per outer sweep to refine a field that the
+// next sweep changes anyway.
+solvers
+{
+    p
+    {
+        solver          GAMG;
+        smoother        DICGaussSeidel;
+        tolerance       1e-9;
+        relTol          0.01;
+        minIter         2;
+    }
+
+    U
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-9;
+        relTol          0.01;
+        minIter         2;
+    }
+
+    "(R|epsilon)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-9;
+        relTol          0.01;
+        minIter         2;
+    }
+
+    // alphaEB is the all-walls blending scalar; alphaEB0 and alphaEB1 are the
+    // per-wall-group fields that carry the two blocking measures. The regex
+    // must cover the numbered ones - "alphaEB" alone does not match them and
+    // the solve would fail to find an entry.
+    "alphaEB.*"
+    {
+        solver          PBiCGStab;
+        preconditioner  DIC;
+        tolerance       1e-10;
+        relTol          0.01;
+        minIter         2;
+    }
+}
+
+SIMPLE
+{
+    nNonOrthogonalCorrectors 0;
+    consistent          yes;
+
+    // Every boundary is either a wall or cyclic, so p is determined only up to
+    // a constant and needs an explicit reference level.
+    pRefCell            0;
+    pRefValue           0;
+
+    residualControl
+    {
+        p               1e-7;
+        U               1e-7;
+        R               1e-7;
+        epsilon         1e-7;
+    }
+}
+
+relaxationFactors
+{
+    equations
+    {
+        U               0.7;    // consistent (SIMPLEC) allows a high value
+        ".*"            0.4;    // R, epsilon: RSM needs heavy relaxation
+        "alphaEB.*"     1.0;    // linear elliptic solve, no relaxation needed
+    }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,20 @@
+FoamFile { version 2.0; format ascii; class dictionary; object turbulenceProperties; }
+
+// OpenFOAM's OWN SSG (Speziale, Sarkar & Gatski 1991, J. Fluid Mech.
+// 227:245-272), unmodified, on the identical mesh and boundary conditions.
+//
+// This is the quasi-homogeneous baseline: no near-wall treatment of the
+// pressure-strain at all. It is the reference point for how much of the
+// secondary flow comes from the second-moment closure alone, before any
+// blocking or elliptic blending is added. It is expected to do poorly here -
+// that is the point of showing it.
+simulationType RAS;
+
+RAS
+{
+    RASModel        SSG;
+    turbulence      on;
+    printCoeffs     on;
+}
+
+// ************************************************************************* //

@@ -1,0 +1,3 @@
+confinementRSMs.C
+
+LIB = $(FOAM_USER_LIBBIN)/libconfinementRSM

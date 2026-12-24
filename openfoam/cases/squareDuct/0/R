@@ -1,0 +1,26 @@
+FoamFile { version 2.0; format ascii; class volSymmTensorField; object R; }
+
+dimensions      [0 2 -2 0 0 0 0];
+
+// Isotropic start, 2k/3 per normal component with k = 2.6 u_tau^2 (the
+// cross-section average of the DNS). Voigt order is (xx xy xz yy yz zz).
+internalField   uniform (1.733 0 0 1.733 0 1.733);
+
+boundaryField
+{
+    // All fluctuations vanish at a solid wall. Set to 1e-16 rather than 0 for
+    // the same reason the OpenFOAM EBRSM verification case does: k = 0.5 tr(R)
+    // appears in denominators. This case integrates to the wall, so no
+    // Reynolds-stress wall function is used.
+    "(bottomWall|topWall|leftWall|rightWall)"
+    {
+        type            fixedValue;
+        value           uniform (1e-16 1e-16 1e-16 1e-16 1e-16 1e-16);
+    }
+    "(inlet|outlet)"
+    {
+        type            cyclic;
+    }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,15 @@
+FoamFile { version 2.0; format ascii; class dictionary; object transportProperties; }
+
+transportModel  Newtonian;
+
+// Re_tau = u_tau h / nu = 1000 with u_tau = 1 and h = 1 (half-width).
+// This is the Reynolds number of the Pirozzoli, Modesti, Orlandi & Grasso
+// (2018, J. Fluid Mech. 840:631-655) square-duct DNS in data/SD_Re1000, which
+// is what every quantity here is compared against.
+//
+// CLAUDE.md RULE 5: Re_tau = 1000 is a fully turbulent duct, so RSM
+// assumptions apply here. The EV battery channel case (Re ~ 300-3000) is a
+// different matter and must state its own Reynolds number.
+nu              1e-3;
+
+// ************************************************************************* //

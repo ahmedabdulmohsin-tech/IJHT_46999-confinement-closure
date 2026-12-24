@@ -1,0 +1,38 @@
+FoamFile { version 2.0; format ascii; class dictionary; object turbulenceProperties; }
+
+simulationType RAS;
+
+RAS
+{
+    RASModel        confinementRSM;
+    turbulence      on;
+    printCoeffs     on;
+
+    confinementRSMCoeffs
+    {
+        // EBRSM: the model is an EB-RSM whose (1 - f^3) weight is replaced by
+        // the multi-wall power mean Lambda. With one wall group and CB = 5 it
+        // must reproduce OpenFOAM's own EBRSM - that reduction is the model's
+        // justification and is what makes the multi-wall result meaningful.
+        baseModel   EBRSM;
+
+        // ---- the new parameters -------------------------------------
+        // MUST match matlab/+model/constants.m. See CLAUDE.md RULE 4.
+        // These are the SHIPPED values. The AR = 1 a priori calibration
+        // returns CB = 2.2951 with p = 0.8585, but writing a calibrated
+        // constant into the model is a RULE 7 decision, not something a run
+        // script may do on its own.
+        CB          5.0;
+        pComp       2.0;
+        nExp        3.0;
+
+        // Two perpendicular wall groups, so Lambda is a genuine power mean of
+        // two blocking measures and rises to 2^(1/p) in the corner. With a
+        // single group the sum has one term, the composition is inert, and the
+        // model degrades to a single-wall closure - which is the whole point
+        // of this case.
+        wallGroups  ( ( bottomWall topWall ) ( leftWall rightWall ) );
+    }
+}
+
+// ************************************************************************* //

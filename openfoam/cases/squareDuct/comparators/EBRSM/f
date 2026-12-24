@@ -1,0 +1,23 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object f; }
+
+// EB-RSM elliptic blending function: 0 at the wall, -> 1 in the core. The
+// direct analogue of alphaEB in confinementRSM, except that EB-RSM has only
+// this one field no matter how many walls there are.
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 1;
+
+boundaryField
+{
+    "(bottomWall|topWall|leftWall|rightWall)"
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    "(inlet|outlet)"
+    {
+        type            cyclic;
+    }
+}
+
+// ************************************************************************* //

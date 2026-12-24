@@ -1,0 +1,21 @@
+FoamFile { version 2.0; format ascii; class dictionary; object turbulenceProperties; }
+
+// OpenFOAM's OWN EB-RSM (Manceau 2015, Int. J. Heat Fluid Flow 51:195-220),
+// unmodified, on the identical mesh and boundary conditions.
+//
+// This is the comparator that matters. EB-RSM solves ONE elliptic blending
+// field for all walls, so in a corner it has a single near-wall direction. The
+// claim of this work is that composing per-wall measures through the power
+// mean Lambda does better exactly there. Running the published model as
+// shipped - rather than a re-derivation of it inside confinementRSM - is what
+// makes that comparison worth anything.
+simulationType RAS;
+
+RAS
+{
+    RASModel        EBRSM;
+    turbulence      on;
+    printCoeffs     on;
+}
+
+// ************************************************************************* //

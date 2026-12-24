@@ -1,0 +1,14 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvSolution; }
+solvers
+{
+    p        { solver GAMG; smoother GaussSeidel; tolerance 1e-9; relTol 0.01; }
+    "(U|R|epsilon|alphaEB|T)"
+             { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0.01; }
+}
+SIMPLE { nNonOrthogonalCorrectors 1; consistent yes;
+         residualControl { p 1e-6; U 1e-7; R 1e-7; epsilon 1e-7; } }
+relaxationFactors
+{
+    // RSM needs heavy relaxation. If it diverges, lower R and epsilon first.
+    equations { U 0.5; R 0.3; epsilon 0.3; alphaEB 0.5; T 0.7; }
+}

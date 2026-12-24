@@ -1,0 +1,14 @@
+CaseID,Geometry,AR,Retau,Reb,Pr,Source,Licence,OnDisk
+LM550,channel,NaN,550,NaN,NaN,"Lee & Moser 2015 JFM 774:395",cite,1
+LM1000,channel,NaN,1000,NaN,NaN,"Lee & Moser 2015 JFM 774:395",cite,1
+LM5200,channel,NaN,5200,NaN,NaN,"Lee & Moser 2015 JFM 774:395",cite,1
+AHP5000,channelTherm,NaN,5000,NaN,0.71,"Alcantara-Avila+ 2021 JFM 916",VERIFY,0
+SD_Re1000,squareDuct,1,1000,NaN,NaN,"Pirozzoli+ 2018 JFM 840:631",cite,1
+SDT_Re2000,squareDuctTh,1,2000,NaN,1,"Modesti & Pirozzoli 2022, 4TU 19221657",CC BY 4.0,1
+AR1,rectDuct,1,180,NaN,NaN,"Vinuesa+ 2018 PRF 3:054606",cite,1
+AR3,rectDuct,3,180,NaN,NaN,"Vinuesa+ 2018 PRF 3:054606",cite,1
+AR5,rectDuct,5,180,NaN,NaN,"Vinuesa+ 2018 PRF 3:054606",cite,1
+AR7,rectDuct,7,180,NaN,NaN,"Vinuesa+ 2018 PRF 3:054606",cite,1
+AR10,rectDuct,10,180,NaN,NaN,"Vinuesa+ 2018 PRF 3:054606",cite,1
+AR14,rectDuct,14.4,180,NaN,NaN,"Vinuesa+ 2018 PRF 3:054606",cite,1
+MCK_SD,squareDuct,1,NaN,3500,NaN,"McConkey+ 2021 Sci Data 8:255",CC BY 4.0,1

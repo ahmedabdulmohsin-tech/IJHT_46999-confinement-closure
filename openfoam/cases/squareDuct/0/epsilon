@@ -1,0 +1,30 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object epsilon; }
+
+dimensions      [0 2 -3 0 0 0 0];
+
+// Cmu^{3/4} k^{3/2} / (0.07 h) with k = 2.6 u_tau^2, h = 1, i.e. ~10.
+// A starting guess only - the converged steady solution does not depend on it.
+// The Cmu^{3/4} factor was missing at first, giving 60, which is six times too
+// large: it puts k/epsilon six times too small, and EB-RSM (which is far more
+// sensitive to the initial time scale than the SSG-based variants) drove
+// epsilon to -4e11 within 60 iterations from there.
+internalField   uniform 10;
+
+boundaryField
+{
+    // lowReCorrection uses eps_w = 2 nu k / y^2 in the viscous sublayer, which
+    // is the same wall condition matlab/+solver1d2d/duct_rsm.m applies
+    // (local_wall_eps). Same setting as the OpenFOAM EBRSM verification case.
+    "(bottomWall|topWall|leftWall|rightWall)"
+    {
+        type            epsilonWallFunction;
+        lowReCorrection true;
+        value           uniform 0;
+    }
+    "(inlet|outlet)"
+    {
+        type            cyclic;
+    }
+}
+
+// ************************************************************************* //

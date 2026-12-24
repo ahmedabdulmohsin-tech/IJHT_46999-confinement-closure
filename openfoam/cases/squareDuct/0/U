@@ -1,0 +1,22 @@
+FoamFile { version 2.0; format ascii; class volVectorField; object U; }
+
+dimensions      [0 1 -1 0 0 0 0];
+
+// Bulk velocity of the Re_tau = 1000 DNS, in u_tau units. Obtained from
+// data/SD_Re1000/plotyz_Retau1000.dat, which carries both u/ub and u/utau*:
+// their ratio is 19.0757 to six figures at every one of the 65536 points.
+internalField   uniform (19.0757 0 0);
+
+boundaryField
+{
+    "(bottomWall|topWall|leftWall|rightWall)"
+    {
+        type            noSlip;
+    }
+    "(inlet|outlet)"
+    {
+        type            cyclic;
+    }
+}
+
+// ************************************************************************* //

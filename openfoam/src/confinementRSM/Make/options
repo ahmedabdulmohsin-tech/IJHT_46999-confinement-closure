@@ -1,0 +1,21 @@
+/* Mirrors src/TurbulenceModels/incompressible/Make/options in v2306, with the
+ * turbulentTransportModels directory added so turbulentTransportModels.H (which
+ * carries the makeRASModel macro) is found, and -lincompressibleTransportModels
+ * linked, which the previous version omitted.
+ */
+EXE_INC = \
+    -I$(LIB_SRC)/TurbulenceModels/turbulenceModels/lnInclude \
+    -I$(LIB_SRC)/TurbulenceModels/incompressible/lnInclude \
+    -I$(LIB_SRC)/TurbulenceModels/incompressible/turbulentTransportModels \
+    -I$(LIB_SRC)/transportModels \
+    -I$(LIB_SRC)/transportModels/incompressible/lnInclude \
+    -I$(LIB_SRC)/transportModels/incompressible/singlePhaseTransportModel \
+    -I$(LIB_SRC)/finiteVolume/lnInclude \
+    -I$(LIB_SRC)/meshTools/lnInclude
+
+LIB_LIBS = \
+    -lturbulenceModels \
+    -lincompressibleTurbulenceModels \
+    -lincompressibleTransportModels \
+    -lfiniteVolume \
+    -lmeshTools

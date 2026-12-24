@@ -1,0 +1,26 @@
+FoamFile { version 2.0; format ascii; class dictionary; object turbulenceProperties; }
+
+// OpenFOAM's OWN k-omega SST (Menter), unmodified, on the identical mesh.
+//
+// WHY IT IS HERE, AND WHAT IT CANNOT DO.
+// This is a LINEAR eddy-viscosity model: the Reynolds stress is aligned with
+// the mean strain rate, so the cross-plane normal stresses are equal by
+// construction and the streamwise vorticity source
+//     d2/dydz (v'^2 - w'^2) + (d2/dz2 - d2/dy2) v'w'
+// vanishes identically. It therefore predicts EXACTLY ZERO secondary flow in a
+// straight duct - not a small value, zero. That is a structural property of the
+// constitutive relation, not a calibration failure, and it is the reason
+// second-moment closures are used for this flow at all.
+//
+// It is included as a mean-flow baseline only. Its secondary-flow entry must be
+// reported as "0 by construction", never as a percentage error.
+simulationType RAS;
+
+RAS
+{
+    RASModel        kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+}
+
+// ************************************************************************* //

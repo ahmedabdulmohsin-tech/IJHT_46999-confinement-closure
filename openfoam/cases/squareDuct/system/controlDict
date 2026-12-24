@@ -1,0 +1,51 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+
+application     simpleFoam;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         20000;
+deltaT          1;
+
+writeControl    timeStep;
+writeInterval   5000;
+purgeWrite      2;
+writeFormat     ascii;
+writePrecision  10;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+libs            ("libconfinementRSM.so");
+
+functions
+{
+    // Cell centres, written once, so the cross-plane fields can be read
+    // straight out of the time directory and matched point-for-point against
+    // the DNS without any interpolation. The mesh is one cell thick in x, so
+    // the internal field IS the cross-plane solution.
+    // writeTime, not onEnd: intermediate checkpoints are what show the
+    // secondary flow has stopped changing, and a checkpoint without cell
+    // centres cannot be read back. The mesh is static so C is identical in
+    // every time directory - the duplication is a few hundred kB and buys
+    // every checkpoint being independently readable.
+    writeCellCentres
+    {
+        type            writeCellCentres;
+        libs            ("libfieldFunctionObjects.so");
+        writeControl    writeTime;
+    }
+
+    // Wall shear stress -> u_tau, so Re_tau comes out as a prediction.
+    wallShearStress
+    {
+        type            wallShearStress;
+        libs            ("libfieldFunctionObjects.so");
+        writeControl    onEnd;
+        patches         (bottomWall topWall leftWall rightWall);
+    }
+}
+
+// ************************************************************************* //

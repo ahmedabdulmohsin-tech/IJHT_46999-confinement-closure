@@ -1,0 +1,19 @@
+FoamFile { version 2.0; format ascii; class dictionary; object turbulenceProperties; }
+
+// OpenFOAM's OWN LRR (Launder, Reece & Rodi 1975), unmodified, on the identical
+// mesh and boundary conditions.
+//
+// The isotropisation-of-production form: a second-moment closure with no
+// near-wall treatment of the pressure-strain at all. Together with SSG it
+// brackets what a plain Reynolds-stress model achieves here before any
+// elliptic blending or blocking is added.
+simulationType RAS;
+
+RAS
+{
+    RASModel        LRR;
+    turbulence      on;
+    printCoeffs     on;
+}
+
+// ************************************************************************* //

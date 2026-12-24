@@ -1,0 +1,24 @@
+Gate,Criterion,Status,Measured,Detail
+G0_environment,unit_tests,PASS,1,1 (expect 1)
+G0_environment,matlab_release,PASS,2024a,2024a >= R2021a
+G0_environment,base_constants_frozen,PASS,1,1 (expect 1)
+G1_theory_anchor,corner_amplification,PASS,2.121,2.1210 vs 2.1210 (tol 0.020)
+G1_theory_anchor,single_wall_anchor_verified,HUMAN,NaN,requires a human decision
+G2_data,cases_on_disk,PASS,12,12 found (need 1)
+G3_preservation_channel,eps2_U_vs_base,PASS,-0.83790450268011,-83.79% vs baseline (allowed +2%)
+G3_preservation_channel,eps2_R_vs_base,PASS,-0.347776793525425,-34.78% vs baseline (allowed +2%)
+G3_preservation_channel,eps2_U_absolute,FAIL,0.0587814169177893,0.05878 <= 0.05
+G4_apriori,Ctilde_22,BLOCKED,NaN,no evidence supplied
+G4_apriori,Ctilde_23,BLOCKED,NaN,no evidence supplied
+G5_secondary_flow,Usmax_rel_error,FAIL,0.296025890600087,0.296 <= 0.15
+G5_secondary_flow,eps2_b23,FAIL,0,improves = 0
+G6_AR_extrapolation,calibrated_on,BLOCKED,NaN,no evidence supplied
+G6_AR_extrapolation,Us_centreplane_rel_error_all_AR,BLOCKED,NaN,no evidence supplied
+G6_AR_extrapolation,centreplane_channel_limit,BLOCKED,NaN,no evidence supplied
+G7_ablation_A1,degradation_when_Lambda_zero,BLOCKED,NaN,no evidence supplied
+G8_beat_cheap_rival,vs_QCR_eps2_b,BLOCKED,NaN,no evidence supplied
+G9_thermal,Nu_rel_error,BLOCKED,NaN,no evidence supplied
+G9_thermal,GGDH_beats_SGDH,BLOCKED,NaN,no evidence supplied
+G9_thermal,correlation_falsification,REPORT,NaN,measured and reported; not a pass/fail condition
+G10_realizability,clipping_events,PASS,0,0 (expect 0)
+G11_reynolds_regime,Re_declared,HUMAN,NaN,requires a human decision
